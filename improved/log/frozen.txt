@@ -1,0 +1,85 @@
+FROZEN NOTE, study 3679, "AI Revolution on Chat Bot: Evidence from a Randomized Controlled Experiment"
+(S. Peng, W. Swiatek, A. Gao, P. Cullivan, H. Chang; arXiv 2401.10956 version 1, title page dated November 2023).
+Written Tue Dec 29 01:43:45 PST 2026, before any code was written or run.
+
+WHAT THIS BUILD IS
+Route 3 of the round note of 28 December: code alone, written from the paper. The session records of the support bot are the
+firm's own and are not published; no package of the authors exists (search/SEARCH.md, 10 requests, nothing). The code runs here
+only on made-up session files. Made-up data never give a number of the paper. Level sought: 4, mark "our code, never run on the
+authors' data".
+
+MAIN NUMBER AND ITS PLACE
+Section 3.2 (printed page 6), with the specification in section 4.2 (page 11): among engaged sessions, escalation rate 66/835 = 7.9%
+(GPT-based bots) against 99/578 = 17.1% (classical bot), "a significant 9.2 percentage point reduction (t-statistics=-5.05,
+p-value=4.9e-07)"; relative 53.8 percent (9.2/17.1). Regression: Escalation = b0 + b1 Version + e, HC2 standard errors (R sandwich),
+t-test from lmtest (section 4, page 10).
+Runner-ups, same code: engagement regression on all sessions (section 3.1 and 4.1: difference -0.026, t -1.457, p 0.145; 1413 of
+3296 engaged); GPT3.5 against GPT4 among engaged sessions of the second wave (section 3.3 and 4.3: 17/203 = 8.4% and 19/190 = 10%,
+t 0.556, p 0.579); token means and their difference (Table 1, page 7: input 2575.0 and 2018.4, output 190.3 and 235.5; differences
+-556.6, t -6.864, p 2.6e-11 and 45.2, t 0.557, p 0.578) and cost per question (page 9: 7.5 cents GPT4, 0.3 cents GPT3.5);
+first-session robustness check (section 3.4 and 4.4: 679 alias sessions, 310 engaged, 263 first sessions; 10/160 = 6.3% against
+21/103 = 20.4%, 14.1 points, t -3.19, p 0.001).
+Match rule, for a future run on the authors' records (not usable here): within 4 percent in levels and the same direction; AND, since
+the number has one or two digits, it must round to the printed digits (-9.2 points); the standard error and t are reported beside it.
+
+WHAT I HAD SEEN BEFORE WRITING THIS
+The printed counts above, and the wiki page's own arithmetic: an HC2 error on the printed counts gives t = -5.052 and p = 4.93e-07
+(t distribution, 1411 degrees of freedom), and for the first-session counts t = -3.19 and p = 0.0016 against a printed 0.001.
+
+INPUTS
+One session-level log file of the Work Management Support Bot (CSV), private to the firm, no public address, no release name.
+Fields the paper says were collected (section 2, page 4): session ID, starting time, engagement decision, duration of the
+engagement, escalation decision; for the GPT versions the user's first prompt and the bot's first response. Fields the paper
+implies without listing: the bot version of the session (randomized; three values), the user alias (recorded from 12 September
+2023, section 3.4), input and output tokens of GPT sessions (Table 1). Column names are not known: a mapping in code/settings.json.
+
+STEPS
+1. Read the log; map columns; drop rows with no version or no start time (counted).
+2. Keep sessions with start time in the experiment window.
+3. Version = 1 for either GPT-based bot, 0 for the classical bot.
+4. Engagement per session; escalation per session.
+5. Engagement regression on all kept sessions; escalation regression on engaged sessions only (section 4.2: "We limited our
+   analysis to engaged sessions"). OLS of a 0/1 outcome on a 0/1 regressor, HC2 covariance, t = b1/se, two-sided p from the t
+   distribution with n - 2 degrees of freedom (what coeftest does on an lm fit).
+6. Rates by arm, difference, relative change.
+7. Runner-ups as listed above.
+
+CHOICES THE PAPER LEAVES OPEN (switch in code/settings.json = option chosen; why)
+- window_start / window_end = 2023-05-05 / 2023-10-12, both days included (section 2: first wave from May 05, second to Oct 12).
+- version_values: classical -> 0; gpt4 and gpt35 -> 1 (sections 2 and 4.1). Values found in the file outside the map: rows dropped
+  and counted (a test session or a blank).
+- engagement_source = "flag": the recorded engagement decision (section 2 lists it among the collected data). Option "derive":
+  GPT session engaged when the first prompt and the first response are both non-blank (section 3.1: "posts a question and the bot
+  responds"); classical session engaged when the count of functions used is at least 1 (section 3.1); stops if that column is absent.
+- escalation_blank = "zero": a blank escalation in an engaged session counts as no escalation (a log that records only escalation
+  events). Option "drop".
+- duplicate_session_ids = "keep_first" by start time (paper silent; one row per session). Option "keep_all". Count printed.
+- se_type = "HC2" (section 4); p from the t distribution, df = n - 2 (lmtest coeftest on lm). Option "HC0", "HC1", "classical".
+- relative_from = "unrounded" rates; the paper's own figure divides the rounded 9.2 by 17.1; both are printed.
+- compare_start / compare_end = 2023-07-21 / 2023-10-11, both included (section 3.3 names these dates; it differs by one day from
+  the end of the window, kept as printed).
+- alias_start / alias_end = 2023-09-12 / 2023-10-12, both included (section 3.4).
+- first_session_among = "all": a user's first session is the earliest of all that user's alias sessions in the alias window,
+  engaged or not; it is then kept if engaged ("263 cases are first sessions of users' interactions with the bots"). Option "engaged":
+  the earliest engaged session of each alias.
+- timezone: times read as written, no conversion (paper silent).
+- token_prices_per_1000 (input, output) for cost per question: GPT4 0.03, 0.06; GPT3.5 0.0010, 0.0020 (page 9, Azure public
+  price of December 2023). Parameters printed by the paper, read from settings.json.
+- Token comparison sample: engaged GPT sessions of the comparison window with non-blank tokens; regression of tokens on a GPT4
+  dummy, HC2.
+
+TESTS (test/), INCLUDING ERRORS THAT MUST MAKE A CHECK FAIL
+Made-up session files from test/make_fake.py (look of the real log: one row per session, string GUIDs, ISO times, blanks where a
+field does not apply, a few sessions outside the window, a few duplicate rows and test-version rows, wave 2 with a larger GPT share).
+No printed number of the paper goes into the generator or the files; the generator's rates are its own.
+C1 counts and rates by arm equal an independent count written in the test with the csv module (no pandas).
+C2 the escalation coefficient equals the difference of the two rates.
+C3 the HC2 error and p equal R sandwich::vcovHC(type="HC2") with lmtest::coeftest on the analysis file our code writes; and
+   statsmodels HC2.
+C4 on a large made-up file the estimate lies within 3 standard errors of the generator's true difference.
+C5 step check on values the paper prints (test/ only): the regression step run on 0/1 vectors built from the printed counts must give
+   the printed t and p to their printed digits (66/835 vs 99/578: -5.05, 4.9e-07; 17/203 vs 19/190: 0.556, 0.579;
+   10/160 vs 21/103: -3.19, 0.001). Expected from the wiki arithmetic: the last p gives 0.0016, a miss to report, not to tune.
+Planted errors, each must make at least one check fail: P1 escalation on all sessions instead of engaged ones (wrong filter);
+P2 GPT3.5 coded as control (wrong arm map); P3 HC0 instead of HC2 (wrong error); P4 last session per alias instead of first
+(wrong aggregation); P5 window ending 2023-07-20 (wrong filter).

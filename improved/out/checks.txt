@@ -1,0 +1,20 @@
+PASSED	fake seed 1 C1 counts main (n0,k0,n1,k1)	chain (589, 91, 753, 76) independent (589, 91, 753, 76)
+PASSED	fake seed 1 C1 counts engagement (n0,k0,n1,k1)	chain (1324, 589, 1816, 753) independent (1324, 589, 1816, 753)
+PASSED	fake seed 1 C1 counts gpt (n0,k0,n1,k1)	chain (266, 25, 247, 20) independent (266, 25, 247, 20)
+PASSED	fake seed 1 C1 counts first (n0,k0,n1,k1)	chain (37, 5, 105, 17) independent (37, 5, 105, 17)
+PASSED	fake seed 1 C2 coefficient = difference of rates	-0.053569536230 -0.053569536230
+PASSED	fake seed 1 C3 HC2 se against R sandwich	chain 0.0185155905942 R 0.0185155905942
+PASSED	fake seed 1 C3 t and p against R lmtest	chain t -2.893212396 p 0.0038749; R t -2.893212396 p 0.0038749
+PASSED	fake seed 1 C3 HC2 se against statsmodels	chain 0.0185155905942 statsmodels 0.0185155905942
+PASSED	fake seed 2 (scale 20) C4 estimate within 3 se of the true difference	estimate -0.0638 se 0.0045 true -0.0602
+PASSED	C5 printed counts, main, section 3.2: t	ours -5.0525 printed -5.05
+PASSED	C5 printed counts, main, section 3.2: p	ours 4.93e-07 printed 4.9e-07 (compared as .1e)
+PASSED	C5 printed counts, GPT4 vs GPT3.5, section 3.3: t	ours 0.5556 printed 0.556
+PASSED	C5 printed counts, GPT4 vs GPT3.5, section 3.3: p	ours 0.579 printed 0.579 (compared as .3f)
+PASSED	C5 printed counts, first sessions, section 3.4: t	ours -3.1937 printed -3.19
+FAILED	C5 printed counts, first sessions, section 3.4: p	ours 0.00158 printed 0.001 (compared as .3f)
+PASSED	P1 escalation on all sessions (wrong filter): caught	the checks C1 to C3 failed, as they must; failed: [P1] C1 counts main (n0,k0,n1,k1)
+PASSED	P2 GPT3.5 coded as control (wrong arm map): caught	the checks C1 to C3 failed, as they must; failed: [P2] C1 counts main (n0,k0,n1,k1), [P2] C1 counts engagement (n0,k0,n1,k1), [P2] C1 counts first (n0,k0,n1,k1)
+PASSED	P3 HC0 in place of HC2 (wrong error): caught	the checks C1 to C3 failed, as they must; failed: [P3] C3 HC2 se against R sandwich, [P3] C3 t and p against R lmtest
+PASSED	P4 last session of each user in place of the first (wrong aggregation): caught	the checks C1 to C3 failed, as they must; failed: [P4] C1 counts first (n0,k0,n1,k1)
+PASSED	P5 window ending 2023-07-20 (wrong filter): caught	the chain stopped: STOP: an arm is empty for escalated (n0=0, n1=0)

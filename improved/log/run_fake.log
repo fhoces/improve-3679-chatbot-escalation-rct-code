@@ -1,0 +1,11 @@
+Session file: sessions.csv; settings: settings.json
+Rows read 3293; dropped: no version or time 5, unknown version 12, duplicate id 9, outside window 127; sessions kept 3140
+Engaged 1342 of 3140 = 42.7%; escalations among engaged 167 = 12.4%
+Engagement (all sessions): GPT 753/1816 vs classical 589/1324; difference -0.030, HC2 t -1.688, p 0.0915
+MAIN. Escalation (engaged sessions): GPT 76/753 = 10.1% vs classical 91/589 = 15.4%; difference -5.4 points (coefficient -0.0536, HC2 se 0.0185, t -2.89, p 0.0039, df 1340); relative -34.7% (unrounded), from rounded figures -35.1%
+GPT3.5 vs GPT4 (2023-07-21 to 2023-10-11, engaged): GPT3.5 25/266 = 9.4%, GPT4 20/247 = 8.1%; t -0.521, p 0.603
+  input_tokens: GPT3.5 2535.5, GPT4 2042.5; difference -493.0, t -5.718, p 1.8e-08 (n 513)
+  output_tokens: GPT3.5 174.8, GPT4 288.9; difference 114.1, t 13.173, p 2.5e-34 (n 513)
+  cost per question: GPT4 7.9 cents, GPT3.5 0.3 cents
+First sessions (2023-09-12 to 2023-10-12): alias sessions 513, engaged 220, first and engaged 142
+  GPT 17/105 = 16.2% vs classical 5/37 = 13.5%; difference 2.7 points, t 0.40, p 0.69

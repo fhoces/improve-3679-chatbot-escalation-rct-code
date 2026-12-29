@@ -1,0 +1,16 @@
+switch	default	options	place in the paper	why
+window_start, window_end	2023-05-05, 2023-10-12, both days included	any dates	Section 2, page 4 (two waves, May 05 to Oct 12, 2023)	the experiment's dates as printed
+version_values	classical 0; gpt4 1; gpt35 1	a map	Sections 2 and 4.1	Version is 1 for a GPT-based bot; other values (test rows, blanks) dropped and counted
+engagement_source	flag (recorded engagement decision)	flag, derive	Section 2 (collected data), Section 3.1 (definitions)	the log holds the decision; "derive" rebuilds it from prompt and response (GPT) or functions used (classical)
+escalation_blank	zero	zero, drop	Section 4.2 (Escalation is 0 or 1)	a log that records escalation events leaves non-escalations blank
+duplicate_session_ids	keep_first by start time	keep_first, keep_all	not stated	one row per session
+se_type	HC2, t distribution with n - 2 df	HC2, HC1, HC0, classical	Section 4, page 10 (sandwich HC2, lmtest)	as stated
+relative_from	unrounded rates	unrounded, rounded	Section 3.2, page 6 (9.2/17.1)	both are printed in the output
+compare_start, compare_end	2023-07-21, 2023-10-11, both included	any dates	Section 3.3, pages 6 and 7	dates as printed (one day before the window's end)
+alias_start, alias_end	2023-09-12, 2023-10-12, both included	any dates	Section 3.4, page 9	dates as printed
+first_session_among	all	all, engaged	Section 3.4, pages 9 and 10 ("first sessions of users' interactions")	first interaction of the user, then kept if engaged
+timezone	times as written	none other	not stated	no conversion
+token_prices_per_1000	GPT4 0.03 and 0.06; GPT3.5 0.0010 and 0.0020 (input, output)	any	Page 9 (Azure public price, December 2023)	the prices the paper uses
+token sample	engaged GPT sessions of the comparison window with tokens	none other	Sections 3.3 and 4.3	the regression of tokens on a GPT4 dummy, as for escalation
+alias matching (code, not a switch)	case and surrounding spaces ignored	none other	not stated (section 3.4 names a user alias)	one user may be logged with different capitals; added by the second check, 29 December 2026
+duplicate removal before the window cut (code, not a switch)	duplicates removed first, then the window applied	none other	not stated	matters only for a duplicate pair on either side of a window edge; added by the second check, 29 December 2026

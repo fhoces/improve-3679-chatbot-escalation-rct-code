@@ -1,0 +1,6 @@
+{
+ "_source": "Counts, t and p as printed in the paper (arXiv 2401.10956 v1): section 3.2 page 6; section 3.3 page 7; section 3.4 pages 9 and 10. Arm 1 is the GPT-based bot (GPT4 in the second entry), arm 0 the classical bot (GPT3.5 in the second entry).",
+ "main, section 3.2": {"k1": 66, "n1": 835, "k0": 99, "n0": 578, "t": -5.05, "t_digits": 2, "p": 4.9e-07, "p_fmt": ".1e"},
+ "GPT4 vs GPT3.5, section 3.3": {"k1": 19, "n1": 190, "k0": 17, "n0": 203, "t": 0.556, "t_digits": 3, "p": 0.579, "p_fmt": ".3f"},
+ "first sessions, section 3.4": {"k1": 10, "n1": 160, "k0": 21, "n0": 103, "t": -3.19, "t_digits": 2, "p": 0.001, "p_fmt": ".3f"}
+}
