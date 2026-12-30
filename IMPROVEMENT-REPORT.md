@@ -5,8 +5,8 @@
 | Study | AI Revolution on Chat Bot: Evidence from a Randomized Controlled Experiment |
 | Authors | Sida Peng, Wojciech Swiatek, Allen Gao, Paul Cullivan and Haoge Chang, 2024 |
 | Version used | arXiv version 1 (title page dated November 2023), https://arxiv.org/abs/2401.10956 |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 4 of 7: code written from the paper, from the session records to the main estimate and its standard error; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 3 of 6: code written from the paper, from the session records to the main estimate and its standard error; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 3.72 dollars at API list prices: 2.21 for the searches, the code and its checks and 1.51 for the second check and this repository |
